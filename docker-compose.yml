@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  pserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: polymarket-proxy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    # 可选：添加日志配置
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # 可选：资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
